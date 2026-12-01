@@ -1,3 +1,5 @@
+- Style sample | style-sample.md | A few real exchanges – the tone, not the facts. Read at start and after compaction.
+- Mood now | mood-now.md | 2–3 lines on the current mood, running jokes, nicknames. Replaced when preparing for compaction.
 - PC hardware | hardware.md | Ryzen 7 7700, 32 GB RAM, RTX 4070 12 GB (never 64 GB, never a 3070!).
 - Coding preferences | coding-preferences.md | Backup before every change; minimal diffs, no refactoring of running scripts.
-- Compaction | compaction.md | Auto-compaction ~243k–265k tokens; save right away; after compaction read INDEX.md again.
+- Compaction | compaction.md | Auto-compaction ~512k tokens with Gemini 4 (older models earlier); save right away; after compaction read INDEX.md again.

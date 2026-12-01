@@ -35,7 +35,7 @@ Technical topic: check concrete facts (hardware, models, ports, versions) in you
 | `hooks/souffleur_keywords.json` | Keyword → memory file mapping (example, edit it) |
 | `hooks/hooks.json` | Hook registration (example) |
 | `hooks/read_transcript.py` | Read-only transcript search |
-| `example/Memories/` | An example `INDEX.md` and three memory files to show the format |
+| `example/Memories/` | An example `INDEX.md`, three memory files plus `style-sample.md` and `mood-now.md` to show the format |
 
 ## Setup
 
@@ -71,6 +71,24 @@ hook ran and what it matched – it never stores the text of your messages.
   it is dropped afterwards and doesn't pile up in the context.
 - Keep the keywords specific. If every message triggers a note, the model learns to ignore it.
 
+## Keeping the tone
+
+Facts survive a compaction in the memory files – the **tone** doesn't. After a compaction (or in a fresh
+chat) the model mirrors the dry summary and suddenly sounds like a report. Two small files fix that:
+
+- `style-sample.md` – a handful of real exchanges between you and Gemini that show how you talk. You write
+  it once (or let Gemini copy her best ones in) and keep it short.
+- `mood-now.md` – 2–3 lines on the current mood, running jokes and nicknames. Gemini replaces them every time
+  you say "prepare for compaction".
+
+Both are read at the start of **every conversation** and **after every compaction** (rules in
+`GEMINI.memory.md`), so a fresh chat doesn't start cold. Keep them in their own small files: long files are
+often read only partly – in one setup the style samples sat at the end of a big personal file and were
+skipped after a compaction because Gemini stopped reading around line 234.
+
+Also worth knowing: after many compactions in the same chat the model drifts. Starting a fresh chat every
+~25 compactions helped – the [Gemini-Tacho](https://github.com/Cuslen/Gemini-Tacho) tray version counts them.
+
 ## About Antigravity hooks
 
 Antigravity supports hooks, but at the time of writing they are not documented on the web. The
@@ -93,12 +111,15 @@ documentation ships inside the Antigravity installation (`resources/bin/language
 ## Caveats
 
 - Built on **undocumented** behaviour (hook events, transcript format). An Antigravity update can break it.
-- Tested on Windows 11 with Antigravity 2.0 (up to v2.32.1) only.
+- Tested on Windows 11 with Antigravity 2.0 (up to v2.36.0) only.
 - The keyword matching is simple on purpose. It won't catch everything – add words when you notice a miss.
 - Not affiliated with Google. "Gemini" and "Antigravity" are trademarks of Google.
 
 ## Changelog
 
+- **1.1.0** – Keeping the tone: `style-sample.md` and `mood-now.md`, read at the start of every conversation
+  and after every compaction; "prepare for compaction" now also refreshes the mood lines. Compaction point
+  updated (~512k tokens with Gemini 4). Examples updated.
 - **1.0.1** – Memories can carry their own triggers: a `Keywords:` line at the end of a memory file is read
   by the Souffleur (with a stopword filter and a cap of 12 words). New GEMINI.md rule so Gemini adds the line
   whenever she creates a memory. Examples updated.
@@ -107,4 +128,4 @@ documentation ships inside the Antigravity installation (`resources/bin/language
 ## Related
 
 [Gemini-Tacho](https://github.com/Cuslen/Gemini-Tacho) – shows how full the Antigravity context is, so you
-know when a compaction is coming.
+know when a compaction is coming, and counts compactions per chat.
