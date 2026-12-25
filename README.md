@@ -91,9 +91,9 @@ Also worth knowing: after many compactions in the same chat the model drifts. St
 
 ## About Antigravity hooks
 
-Antigravity supports hooks, but at the time of writing they are not documented on the web. The
-documentation ships inside the Antigravity installation (`resources/bin/language_server.exe` contains a
-"Hook Spec Fields" section). The parts this kit relies on:
+Google documents hooks on the [Antigravity hooks page](https://antigravity.google/docs/hooks); a reference also ships
+inside the Antigravity installation (`resources/bin/language_server.exe`, as plain text). What matters in practice
+(last checked with v2.43.1):
 
 - Events: `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop`.
 - **Only `PreToolUse` and `PostToolUse` use the `matcher` + `hooks` wrapper.** All other events take a
@@ -106,12 +106,19 @@ documentation ships inside the Antigravity installation (`resources/bin/language
   ```
   Other step types: `{"userMessage": "text"}` and `{"systemMessage": {"systemMessage": "text", "metadata": {}}}`
   (the latter persists in the conversation).
-- `PreToolUse` answers with `decision`: `allow`, `deny`, `ask` or `force_ask` (asks even with "Always allow").
+- `PreToolUse` answers with `decision`:
+  - `allow` – the hook has no objection; Antigravity's normal permission checks still run.
+  - `ask` – prompts the user. In the Auto preset this shows a popup even for harmless commands, so use `allow`
+    when your hook simply has no opinion.
+  - `force_ask` – always prompts, even with "Always allow".
+  - `deny` – blocks the call.
+- User and workspace hooks **fail open**: if the script crashes, times out or is missing, the tool call runs unchecked.
 
 ## Caveats
 
-- Built on **undocumented** behaviour (hook events, transcript format). An Antigravity update can break it.
-- Tested on Windows 11 with Antigravity 2.0 (up to v2.39.0) only.
+- The transcript format is **not documented** by Google, and hook behaviour has changed between versions.
+  An Antigravity update can break it.
+- Tested on Windows 11 with Antigravity 2.0 (up to v2.43.1) only.
 - The keyword matching is simple on purpose. It won't catch everything – add words when you notice a miss.
 - Not affiliated with Google. "Gemini" and "Antigravity" are trademarks of Google.
 
