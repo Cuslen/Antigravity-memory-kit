@@ -3,6 +3,9 @@
 A small, file-based long-term memory for **Gemini in Google Antigravity** – plus a hook that reminds Gemini
 to actually use it.
 
+I use this setup every day on my own PC. Built together with Claude, taken from my own files and stripped of
+everything private.
+
 Antigravity has no built-in memory across conversations, and it compacts long chats automatically, without
 warning. Everything that only lived in the conversation is then reduced to a summary. This kit gives Gemini:
 
